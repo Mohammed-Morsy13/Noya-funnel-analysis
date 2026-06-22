@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noya — Full Funnel Analysis</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --line:#21262d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; --red:#f85149; --amber:#d29922;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:32px 20px;max-width:1000px;margin:0 auto}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+  h2{font-size:16px;font-weight:600;margin:28px 0 12px;color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .grid{display:grid;gap:14px;margin-top:18px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .kpi .v{font-size:24px;font-weight:700}
+  .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .delta{font-size:12px;font-weight:600;margin-top:4px}
+  .up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--muted)}
+  /* funnel bars */
+  .funnel{margin-top:10px}
+  .step{display:grid;grid-template-columns:130px 1fr 130px;align-items:center;gap:12px;padding:7px 0}
+  .step .name{font-size:13px;color:var(--muted)}
+  .bar{height:30px;background:linear-gradient(90deg,#1f6feb,#58a6ff);border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:13px;font-weight:600;color:#fff;min-width:42px;white-space:nowrap}
+  .step .conv{font-size:12px;color:var(--muted);text-align:right}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+  td.hl{color:var(--text);font-weight:600}
+  ul{margin:6px 0 0 18px} li{margin:5px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-right:6px}
+  .tg{background:rgba(63,185,80,.15);color:var(--green)}
+  .tr{background:rgba(248,81,73,.15);color:var(--red)}
+  .ta{background:rgba(210,153,34,.15);color:var(--amber)}
+  footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+
+  <h1>Noya — Full Funnel Analysis</h1>
+  <div class="sub">Current week <strong>Jun 15–21, 2026</strong> · GA4 funnel exploration · compared vs prior week, two weeks ago, and one month ago</div>
+
+  <h2>This week at a glance</h2>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="l">Sessions</div><div class="v">3,899</div><div class="delta down">▼ 40% vs last wk</div></div>
+    <div class="card kpi"><div class="l">Add to cart</div><div class="v">145</div><div class="delta down">▼ 41% vs last wk</div></div>
+    <div class="card kpi"><div class="l">Purchases</div><div class="v">46</div><div class="delta down">▼ 26% vs last wk</div></div>
+    <div class="card kpi"><div class="l">Session → Purchase</div><div class="v">1.18%</div><div class="delta up">▲ vs 0.95% last wk</div></div>
+  </div>
+
+  <h2>The funnel — Jun 15–21</h2>
+  <div class="card funnel">
+    <div class="step"><span class="name">Session start</span><div class="bar" style="width:100%">3,899</div><span class="conv">100%</span></div>
+    <div class="step"><span class="name">Page view</span><div class="bar" style="width:100%">3,899</div><span class="conv">100% → next 3.7%</span></div>
+    <div class="step"><span class="name">Add to cart</span><div class="bar" style="width:3.7%">145</div><span class="conv">3.7% of views</span></div>
+    <div class="step"><span class="name">Checkout</span><div class="bar" style="width:2.2%">86</div><span class="conv">59% of ATC</span></div>
+    <div class="step"><span class="name">Purchase</span><div class="bar" style="width:1.2%">46</div><span class="conv">53% of checkout</span></div>
+  </div>
+  <div class="sub" style="margin-top:10px">Biggest leak is <strong>Page view → Add to cart</strong>: 96.3% of visitors leave without adding a product. Mid and lower funnel are healthy.</div>
+
+  <h2>Stage conversion across periods</h2>
+  <div class="card" style="overflow-x:auto">
+  <table>
+    <thead><tr>
+      <th>Stage</th><th>Jun 15–21 <span style="color:var(--accent)">(now)</span></th><th>Jun 8–14</th><th>Jun 1–7</th><th>May 15–21</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Sessions</td><td class="hl">3,899</td><td>6,510</td><td>8,600</td><td>8,703</td></tr>
+      <tr><td>Add to cart</td><td class="hl">145</td><td>244</td><td>374</td><td>419</td></tr>
+      <tr><td>Checkout</td><td class="hl">86</td><td>115</td><td>183</td><td>212</td></tr>
+      <tr><td>Purchase</td><td class="hl">46</td><td>62</td><td>89</td><td>128</td></tr>
+      <tr><td>View → ATC</td><td class="hl">3.72%</td><td>3.75%</td><td>4.35%</td><td>4.81%</td></tr>
+      <tr><td>ATC → Checkout</td><td class="hl" style="color:var(--green)">59.3%</td><td>47.1%</td><td>48.9%</td><td>50.6%</td></tr>
+      <tr><td>Checkout → Purchase</td><td class="hl">53.5%</td><td>53.9%</td><td>48.6%</td><td>60.4%</td></tr>
+      <tr><td>Session → Purchase</td><td class="hl">1.18%</td><td>0.95%</td><td>1.03%</td><td>1.47%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Read-out</h2>
+  <div class="card">
+    <p><span class="tag tr">Problem</span><strong>Traffic collapsed.</strong> Sessions are down ~40% vs last week and ~55% vs a month ago (3,899 vs 8,700). Every downstream count falls with it — this is a top-of-funnel / acquisition issue, not a conversion issue.</p>
+    <p style="margin-top:10px"><span class="tag tg">Bright spot</span><strong>The funnel converts better, not worse.</strong> ATC → Checkout jumped to 59.3% (best in the set) and session-to-purchase rose to 1.18% from 0.95% last week. The visitors you are getting are higher intent.</p>
+    <p style="margin-top:10px"><span class="tag ta">Watch</span><strong>View → ATC is eroding.</strong> 3.72% now vs 4.81% a month ago. The single biggest leak (96% drop at the product/page step) is also slowly getting worse — product page, pricing, or offer is the lever with the most upside.</p>
+  </div>
+
+  <h2>What to do</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Fix the traffic drop first.</strong> Check ad spend/pacing, paused campaigns, or a tracking break in the last 7 days — a 55% session loss this sharp usually points to a media or measurement event, not organic decline.</li>
+      <li><strong>Attack the View → ATC leak.</strong> Even +1pt (3.7% → 4.7%) at current traffic adds ~40 carts/week. Test product page clarity, above-the-fold offer, and load speed.</li>
+      <li><strong>Protect the gains.</strong> Lower funnel (ATC→checkout→purchase) is strong right now — don't change checkout flow while it's outperforming.</li>
+    </ul>
+  </div>
+
+  <footer>Source: GA4 "Noya" funnel exploration exports (3 comparison files). Completion rates as reported by GA4. Purchase-stage abandonment not reported (final step).</footer>
+
+</body>
+</html>
